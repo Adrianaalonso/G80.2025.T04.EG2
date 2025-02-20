@@ -1,4 +1,5 @@
 #   -*- coding: utf-8 -*-
+"""metodo build"""
 from pybuilder.core import use_plugin, init
 
 
@@ -7,10 +8,11 @@ use_plugin("python.unittest")
 use_plugin("python.coverage")
 
 
-name = "G8X.2025.TYY.GE2"
-default_task = "publish"
+NAME = "G8X.2025.TYY.GE2"
+DEFAULT_TASK = "publish"
 
 
 @init
 def set_properties(project):
-    pass
+    """funcion set_properties"""
+    return project
