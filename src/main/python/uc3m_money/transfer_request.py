@@ -3,6 +3,8 @@ import hashlib
 import json
 from datetime import datetime, timezone
 
+# pylint: disable=too-many-arguments
+# pylint: disable=too-many-instance-attributes
 class TransferRequest:
     """Class representing a transfer request"""
     def __init__(self,
