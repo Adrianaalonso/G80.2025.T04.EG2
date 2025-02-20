@@ -9,4 +9,8 @@ class AccountManager:
     def validate_iban(iban: str):
         """RETURNs TRUE IF THE IBAN RECEIVED IS VALID SPANISH IBAN,
         OR FALSE IN OTHER CASE"""
-        return True
+        return iban
+
+    def otra_funcion(self, i):
+        """OTRA FUNCION PORQUE NOS SALIA UN ERROR PARA EL P POCHO"""
+        return i

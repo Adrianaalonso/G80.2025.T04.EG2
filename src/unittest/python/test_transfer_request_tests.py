@@ -8,6 +8,11 @@ class MyTestCase(unittest.TestCase):
         """dummy test"""
         self.assertEqual(True, False)
 
+    def funcion_usar_accountmanager(self):
+        """dummy function"""
+        account_manager = AccountManager()
+        account_manager.otra_funcion(1)
+
 
 if __name__ == '__main__':
     unittest.main()
