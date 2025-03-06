@@ -1,4 +1,10 @@
 """Module """
+import json
+import os
+
+from idlelib.iomenu import encoding
+from json.decoder import JSONArray
+
 
 from uc3m_money.transfer_request import TransferRequest
 from uc3m_money.account_management_exception import AccountManagementException
@@ -29,6 +35,20 @@ class AccountManager:
         if not self.validate_iban(from_iban):
             raise AccountManagementException("Invalid FROM IBAN")
         my_transfer = TransferRequest(from_iban=from_iban, to_iban=to_iban, transfer_concept=concept, transfer_type=type, transfer_date=date, transfer_amount=amount)
+
+        JSON_FILES_STORE = os.path.join(os.path.dirname(__file__), "../../../JsonFiles")
+        file_store= JSON_FILES_STORE + "/transfer_store.json"
+        try:
+            with open(file_store,"r", encoding="UTF-8", newline="") as file:
+                data_list = json.load(file)
+        except FileNotFoundError as ex:
+            data_list = []
+        except JSONDecodeError as ex:
+            raise AccountManagementException("JSON Decode Error")
+
+        data_list.append(my_transfer.to_json())
+        with open(file_store, "w", encoding="UTF-8", newline="") as file:
+            json.dump(data_list, file, indent=2)
         return my_transfer.transfer_code
 
     def otra_funcion(self, i):

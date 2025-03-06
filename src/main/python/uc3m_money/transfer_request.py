@@ -38,6 +38,7 @@ class TransferRequest:
             "time_stamp": self.__time_stamp,
             "transfer_code": self.transfer_code
         }
+
     @property
     def from_iban(self):
         """Sender's iban"""
