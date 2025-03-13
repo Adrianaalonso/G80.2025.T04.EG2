@@ -68,6 +68,8 @@ class MyTestTransfer(unittest.TestCase):
 
         self.assertEqual(hash_original, hash_final)
 
+        #todo comprobar que el fichero refleja
+
     def funcion_usar_accountmanager(self):
         """dummy function"""
         account_manager = AccountManager()
