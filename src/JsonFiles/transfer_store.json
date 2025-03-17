@@ -1,0 +1,42 @@
+[
+  {
+    "from_iban": "ES7521007027531300489873",
+    "to_iban": "ES1321002904010252805001",
+    "transfer_type": "URGENT",
+    "transfer_amount": 10.0,
+    "transfer_concept": "tipovalido",
+    "transfer_date": "1/1/2025",
+    "time_stamp": 1742860800.0,
+    "transfer_code": "2ed569e1e1554f3f0c0da08a0b26814f"
+  },
+  {
+    "from_iban": "ES7521007027531300489873",
+    "to_iban": "ES1321002904010252805001",
+    "transfer_type": "ORDINARY",
+    "transfer_amount": 10.01,
+    "transfer_concept": "tipo valido",
+    "transfer_date": "2/2/2026",
+    "time_stamp": 1742860800.0,
+    "transfer_code": "7e306845e8210c23c06fa6ddba85ad13"
+  },
+  {
+    "from_iban": "ES7521007027531300489873",
+    "to_iban": "ES1321002904010252805001",
+    "transfer_type": "INMEDIATE",
+    "transfer_amount": 10000.0,
+    "transfer_concept": "tipo valido de 29 caracteress",
+    "transfer_date": "30/11/2049",
+    "time_stamp": 1742860800.0,
+    "transfer_code": "a364f5e378d5b939d74620bd97822f8d"
+  },
+  {
+    "from_iban": "ES7521007027531300489873",
+    "to_iban": "ES1321002904010252805001",
+    "transfer_type": "ORDINARY",
+    "transfer_amount": 9999.99,
+    "transfer_concept": "tipo valido de 30 caracteresss",
+    "transfer_date": "31/12/2050",
+    "time_stamp": 1742860800.0,
+    "transfer_code": "f1bf7a1efa54749ba0606741ba668202"
+  }
+]

@@ -2,14 +2,20 @@
 
 import json
 import os.path
-#import re
-#from datetime import datetime, timezone
+
+# import re
+# from datetime import datetime, timezone
 from json import JSONDecodeError
 from uc3m_money.account_deposit import AccountDeposit
 from uc3m_money.transfer_request import TransferRequest
 from uc3m_money.account_management_exception import AccountManagementException
 
 
+# todo: mirar si se pueden usar estos disable
+# pylint: disable=too-many-locals
+# pylint: disable=unused-argument
+# pylint: disable=unspecified-encoding
+# pylint: disable=unused-variable
 class AccountManager:
     """Class for providing the methods for managing the orders"""
 
@@ -19,7 +25,11 @@ class AccountManager:
     @staticmethod
     def validate_iban(iban: str):
         """Devuelve true si el iban es valido y false en caso contrario"""
-        if len(iban) != 24 and not iban.startswith("ES"):
+        if not isinstance(iban, str):
+            return False
+        if len(iban) != 24:
+            return False
+        if not iban.startswith("ES"):
             return False
         nuevo_iban = iban[4:] + iban[:4]
         nuevo_iban_numerico = ""
@@ -41,11 +51,17 @@ class AccountManager:
         amount: float,
     ):
         """dummy function"""
-        if not self.validate_iban(from_iban):
-            raise AccountManagementException("Invalid FROM IBAN")
+        if not self.validate_iban(from_iban) and not isinstance(from_iban, str):
+            raise AccountManagementException("Invalid FROM IBAN, type != str")
+        if not self.validate_iban(from_iban) and len(from_iban) != 24:
+            raise AccountManagementException("Invalid FROM IBAN, len != 24")
+        if not self.validate_iban(from_iban) and not from_iban.startswith("ES"):
+            raise AccountManagementException("Invalid FROM IBAN, not ES")
+        if not self.validate_iban(from_iban) and not isinstance(from_iban[2:], int):
+            raise AccountManagementException("Invalid FROM IBAN, not numeric")
         if not self.validate_iban(to_iban):
             raise AccountManagementException("Invalid TO IBAN")
-        #Aqui tenemos que añadir todas las comprobaciones de los test
+        # Aqui tenemos que añadir todas las comprobaciones de los test
         my_transfer = TransferRequest(
             from_iban=from_iban,
             to_iban=to_iban,
@@ -71,8 +87,8 @@ class AccountManager:
 
     # todo escribir fichero con la transferencia
 
-
     def deposit_into_account(self, input_file: str) -> bool:
+        "todavia no se ha implementado"
         print(input_file)
         try:
             with open(input_file, "r", encoding="UTF-8", newline="") as file:
@@ -80,7 +96,9 @@ class AccountManager:
         except FileNotFoundError:
             raise AccountManagementException("File not found")
         except JSONDecodeError:
-            raise AccountManagementException("JSON Decode Error")
+            raise AccountManagementException(
+                "JSON Decode Error"
+            )  # pylint: disable=raise-missing-from
         print(deposit_list)
         try:
             iban = deposit_list["IBAN"]
