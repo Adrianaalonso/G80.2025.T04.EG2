@@ -26,5 +26,16 @@ class MyDeposit_tests(unittest.TestCase):
         self.assertEqual(cm.exception.message, "JSON Decode Error")
         # to do: comprobar que almacén no se ha modificado, o si no existe, no se ha creado
 
+    def test_not_valid_ok_2(self):
+        JSON_FILES_RF2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test= JSON_FILES_RF2 + "test_dupli_2.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+        # to do: comprobar que almacén no se ha modificado, o si no existe, no se ha creado
+
+
 if __name__ == "__main__":
     unittest.main()
