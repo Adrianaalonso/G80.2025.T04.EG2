@@ -25,7 +25,7 @@ class MyTestTransfer(unittest.TestCase):
         """test caso valido TC1 que comprueba los valores limite"""
         from_iban = "ES7521007027531300489873"
         to_iban = "ES1321002904010252805001"
-        concept = "tipovalido"  # concepto valido de 10 caracteres
+        concept = "Texto valido"  # concepto valido de 10 caracteres
         transfer_type = "URGENT"  # tipo de transferencia valido
         date = "1/1/2025"  # fecha valida que comprueba los valores limite
         amount = 10.00  # cantidad valida que comprueba los valores limite
@@ -33,7 +33,7 @@ class MyTestTransfer(unittest.TestCase):
         result = my_manager.transfer_request(
             from_iban, to_iban, concept, transfer_type, date, amount
         )
-        self.assertEqual(result, "2ed569e1e1554f3f0c0da08a0b26814f")
+        self.assertEqual(result, "1f9d2f43ad3a191b071b5726a39cb981")
 
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles")
         file_store = json_files_store + "/transfer_store.json"
@@ -53,7 +53,7 @@ class MyTestTransfer(unittest.TestCase):
         """test caso valido TC2 cambian concepto, type, date y amount"""
         from_iban = "ES7521007027531300489873"
         to_iban = "ES1321002904010252805001"
-        concept = "tipo valido"  # concepto valido de 11 caracteres
+        concept = "Texto valido"  # concepto valido de 11 caracteres
         transfer_type = "ORDINARY"
         date = "2/2/2026"
         amount = 10.01
@@ -61,7 +61,7 @@ class MyTestTransfer(unittest.TestCase):
         result = my_manager.transfer_request(
             from_iban, to_iban, concept, transfer_type, date, amount
         )
-        self.assertEqual(result, "7e306845e8210c23c06fa6ddba85ad13")
+        self.assertEqual(result, "643467e429cc27814436a0c8c06960ed")
 
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles")
         file_store = json_files_store + "/transfer_store.json"
@@ -81,7 +81,7 @@ class MyTestTransfer(unittest.TestCase):
         """test caso valido TC3 cambian concepto, type, date y amount"""
         from_iban = "ES7521007027531300489873"
         to_iban = "ES1321002904010252805001"
-        concept = "tipo valido de 29 caracteress"
+        concept = "tipo valido de vn caracteress"
         transfer_type = "INMEDIATE"
         date = "30/11/2049"
         amount = 10000.00
@@ -89,7 +89,7 @@ class MyTestTransfer(unittest.TestCase):
         result = my_manager.transfer_request(
             from_iban, to_iban, concept, transfer_type, date, amount
         )
-        self.assertEqual(result, "a364f5e378d5b939d74620bd97822f8d")
+        self.assertEqual(result, "7e6ee21bb18214e64429861b7bef4ebc")
 
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles")
         file_store = json_files_store + "/transfer_store.json"
@@ -109,7 +109,7 @@ class MyTestTransfer(unittest.TestCase):
         """test caso valido TC4 cambian concepto, date y amount"""
         from_iban = "ES7521007027531300489873"
         to_iban = "ES1321002904010252805001"
-        concept = "tipo valido de 30 caracteresss"
+        concept = "tipo valido de tt caracteresss"
         transfer_type = "ORDINARY"
         date = "31/12/2050"
         amount = 9999.99
@@ -117,7 +117,7 @@ class MyTestTransfer(unittest.TestCase):
         result = my_manager.transfer_request(
             from_iban, to_iban, concept, transfer_type, date, amount
         )
-        self.assertEqual(result, "f1bf7a1efa54749ba0606741ba668202")
+        self.assertEqual(result, "8ecb23f5b516712c5e8238c70d68a3f7")
 
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles")
         file_store = json_files_store + "/transfer_store.json"
@@ -132,11 +132,11 @@ class MyTestTransfer(unittest.TestCase):
                 found = True
         self.assertTrue(found)
 
-    def test1_transfer_not_valid_1(self, haslib=None):
+    def test1_transfer_not_valid_from_iban(self, haslib=None):
         """Comprueba el TC7 que comprueba que el from_iban sea de tipo str"""
         from_iban = 58439825
         to_iban = "ES1321002904010252805001"
-        concept = "tipo valido de 30 caracteresss"
+        concept = "tipo valido de tt caracteresss"
         transfer_type = "ORDINARY"
         date = "31/12/2050"
         amount = 9999.99
@@ -153,18 +153,18 @@ class MyTestTransfer(unittest.TestCase):
             result = my_manager.transfer_request(
                 from_iban, to_iban, concept, transfer_type, date, amount
             )
-        self.assertEqual(cm.exception.message, "Invalid FROM IBAN, type != str")
+        self.assertEqual(cm.exception.message, "Invalid IBAN, type != str")
 
         with open(file_store, "r", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
 
-    def test2_transfer_not_valid_2(self, haslib=None):
+    def test2_transfer_not_valid_from_iban(self, haslib=None):
         """Corresponde con el TC8 que comprueba que el iban sea de 23 caracteres"""
         from_iban = "ES752100702753130048987"
         to_iban = "ES1321002904010252805001"
-        concept = "tipo valido de 30 caracteresss"
+        concept = "tipo valido de tt caracteresss"
         transfer_type = "ORDINARY"
         date = "31/12/2050"
         amount = 9999.99
@@ -180,18 +180,18 @@ class MyTestTransfer(unittest.TestCase):
             result = my_manager.transfer_request(
                 from_iban, to_iban, concept, transfer_type, date, amount
             )
-        self.assertEqual(cm.exception.message, "Invalid FROM IBAN, len != 24")
+        self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
 
         with open(file_store, "r", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
 
-    def test3_transfer_not_valid_2(self, haslib=None):
+    def test3_transfer_not_valid_from_iban(self, haslib=None):
         """Corresponde con el TC9 que comprueba que el iban sea de 25 caracteres"""
         from_iban = "ES75210070275313004898789"
         to_iban = "ES1321002904010252805001"
-        concept = "tipo valido de 30 caracteresss"
+        concept = "tipo valido de tt caracteresss"
         transfer_type = "ORDINARY"
         date = "31/12/2050"
         amount = 9999.99
@@ -207,18 +207,18 @@ class MyTestTransfer(unittest.TestCase):
             result = my_manager.transfer_request(
                 from_iban, to_iban, concept, transfer_type, date, amount
             )
-        self.assertEqual(cm.exception.message, "Invalid FROM IBAN, len != 24")
+        self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
 
         with open(file_store, "r", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
 
-    def test4_transfer_not_valid_2(self, haslib=None):
+    def test4_transfer_not_valid_from_iban(self, haslib=None):
         """Corresponde con el TC7 que comprueba que el iban empiece por ES"""
         from_iban = "DE7521007027531300489878"
         to_iban = "ES1321002904010252805001"
-        concept = "tipo valido de 30 caracteresss"
+        concept = "tipo valido de tt caracteresss"
         transfer_type = "ORDINARY"
         date = "31/12/2050"
         amount = 9999.99
@@ -234,18 +234,18 @@ class MyTestTransfer(unittest.TestCase):
             result = my_manager.transfer_request(
                 from_iban, to_iban, concept, transfer_type, date, amount
             )
-        self.assertEqual(cm.exception.message, "Invalid FROM IBAN, not ES")
+        self.assertEqual(cm.exception.message, "Invalid IBAN, not ES")
 
         with open(file_store, "r", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
 
-    def test5_transfer_not_valid_2(self, haslib=None):
+    def test5_transfer_not_valid_from_iban(self, haslib=None):
         """Corresponde con el TC8 que comprueba que el iban[2:] sea numérico"""
         from_iban = "ESEDC1007i275313ii489p78"
         to_iban = "ES1321002904010252805001"
-        concept = "tipo valido de 30 caracteresss"
+        concept = "tipo valido de tt caracteresss"
         transfer_type = "ORDINARY"
         date = "31/12/2050"
         amount = 9999.99
@@ -262,6 +262,276 @@ class MyTestTransfer(unittest.TestCase):
                 from_iban, to_iban, concept, transfer_type, date, amount
             )
         self.assertEqual(cm.exception.message, "Invalid FROM IBAN, not numeric")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test6_transfer_not_valid_to_iban(self, haslib=None):
+        """Comprueba el TC10 que comprueba que el from_iban sea de tipo str"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = 58439825
+        concept = "tipo valido de tt caracteresss"
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid IBAN, type != str")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test7_transfer_not_valid_to_iban(self, haslib=None):
+        """Corresponde con el TC11 que comprueba que el iban sea de 23 caracteres"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "ES752100702753130048987"
+        concept = "tipo valido de tt caracteresss"
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test8_transfer_not_valid_to_iban(self, haslib=None):
+        """Corresponde con el TC14 que comprueba que el iban sea de 25 caracteres"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "ES75210070275313004898789"
+        concept = "tipo valido de tt caracteresss"
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test9_transfer_not_valid_to_iban(self, haslib=None):
+        """Corresponde con el TC12 que comprueba que el iban empiece por ES"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "SW1321002904010252805001"
+        concept = "tipo valido de tt caracteresss"
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid IBAN, not ES")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test10_transfer_not_valid_to_iban(self, haslib=None):
+        """Corresponde con el TC13 que comprueba que el iban[2:] sea numérico"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "ESEDC1007i275313ii489p78"
+        concept = "tipo valido de tt caracteresss"
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid TO IBAN, not numeric")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test11_transfer_not_valid_concept(self, haslib=None):
+        """Corresponde con el TC15 que comprueba que el concepto sea de tipo str"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "ES1321002904010252805001"
+        concept = 58439825
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid concept, type != str")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test12_transfer_not_valid_concept(self, haslib=None):
+        """Corresponde con el TC16 que comprueba que el concepto mida 10 o mas caracteres"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "ES1321002904010252805001"
+        concept = "No valido"
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid concept, len < 10")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test13_transfer_not_valid_concept(self, haslib=None):
+        """Corresponde con el TC17 que comprueba que el concepto mida 30 o menos caracteres"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "ES1321002904010252805001"
+        concept = "No valido de tt caracteressssss"
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid concept, len > 30")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test14_transfer_not_valid_concept(self, haslib=None):
+        """Corresponde con el TC18 que comprueba que el concepto tenga un formato valido"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "ES1321002904010252805001"
+        concept = "Conceptosinespacios"
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid concept, no space")
+
+        with open(file_store, "r", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+
+        self.assertEqual(hash_original, hash_final)
+
+    def test15_transfer_not_valid_concept(self, haslib=None):
+        """Corresponde con el TC18 que comprueba que el concepto tenga un formato valido"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "ES1321002904010252805001"
+        concept = "Concepto con 284582735"
+        transfer_type = "ORDINARY"
+        date = "31/12/2050"
+        amount = 9999.99
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        with open(file_store, "r", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            result = my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid concept, formato no valido")
 
         with open(file_store, "r", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()

@@ -26,11 +26,11 @@ class AccountManager:
     def validate_iban(iban: str):
         """Devuelve true si el iban es valido y false en caso contrario"""
         if not isinstance(iban, str):
-            return False
+            raise AccountManagementException("Invalid IBAN, type != str")
         if len(iban) != 24:
-            return False
+            raise AccountManagementException("Invalid IBAN, len != 24")
         if not iban.startswith("ES"):
-            return False
+            raise AccountManagementException("Invalid IBAN, not ES")
         nuevo_iban = iban[4:] + iban[:4]
         nuevo_iban_numerico = ""
         for num in nuevo_iban:
@@ -39,6 +39,18 @@ class AccountManager:
             else:
                 nuevo_iban_numerico += str(ord(num) - 55)
         return int(nuevo_iban_numerico) % 97 == 1
+
+    @staticmethod
+    def validate_concept(concept: str):
+        if not isinstance(concept, str):
+            raise AccountManagementException("Invalid concept, type != str")
+        if len(concept) < 10:
+            raise AccountManagementException("Invalid concept, len < 10")
+        if len(concept) > 30:
+            raise AccountManagementException("Invalid concept, len > 30")
+        if " " not in concept:
+            raise AccountManagementException("Invalid concept, no space")
+        return True
 
     # pylint: disable=too-many-arguments
     def transfer_request(
@@ -50,17 +62,15 @@ class AccountManager:
         date: str,
         amount: float,
     ):
-        """dummy function"""
-        if not self.validate_iban(from_iban) and not isinstance(from_iban, str):
-            raise AccountManagementException("Invalid FROM IBAN, type != str")
-        if not self.validate_iban(from_iban) and len(from_iban) != 24:
-            raise AccountManagementException("Invalid FROM IBAN, len != 24")
-        if not self.validate_iban(from_iban) and not from_iban.startswith("ES"):
-            raise AccountManagementException("Invalid FROM IBAN, not ES")
+        """Genera un transfer request y lo almacena en un fichero, en caso de ser correcto"""
         if not self.validate_iban(from_iban) and not isinstance(from_iban[2:], int):
             raise AccountManagementException("Invalid FROM IBAN, not numeric")
-        if not self.validate_iban(to_iban):
-            raise AccountManagementException("Invalid TO IBAN")
+        if not self.validate_iban(to_iban) and not isinstance(to_iban[2:], int):
+            raise AccountManagementException("Invalid TO IBAN, not numeric")
+        if not self.validate_concept(concept) or any(
+            char.isdigit() for char in concept
+        ):
+            raise AccountManagementException("Invalid concept, formato no valido")
         # Aqui tenemos que añadir todas las comprobaciones de los test
         my_transfer = TransferRequest(
             from_iban=from_iban,
