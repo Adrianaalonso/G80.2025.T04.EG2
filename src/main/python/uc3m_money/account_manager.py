@@ -95,11 +95,8 @@ class AccountManager:
                 json.dump(data_list, file, indent=2)
         return my_transfer.transfer_code
 
-    # todo escribir fichero con la transferencia
 
     def deposit_into_account(self, input_file: str) -> bool:
-        "todavia no se ha implementado"
-        print(input_file)
         try:
             with open(input_file, "r", encoding="UTF-8", newline="") as file:
                 deposit_list = json.load(file)
@@ -109,17 +106,16 @@ class AccountManager:
             raise AccountManagementException(
                 "JSON Decode Error"
             )  # pylint: disable=raise-missing-from
-        print(deposit_list)
         try:
             iban = deposit_list["IBAN"]
             amount = deposit_list["AMOUNT"]
         except KeyError:
             raise AccountManagementException(" ERROR clave incorrecta")
         my_deposit = AccountDeposit(to_iban=iban, deposit_amount=amount)
-        my_signature = my_deposit.deposit_signature
+        #my_signature = my_deposit.deposit_signature
 
         json_files_store = os.path.join(os.path.dirname(__file__), "../../../JsonFiles")
-        deposit_store = json_files_store + "/transfer_store.json"
+        deposit_store = json_files_store + "/deposit_store.json"
         try:
             with open(deposit_store, "r", encoding="UTF-8", newline="") as file:
                 data_list = json.load(file)
@@ -127,10 +123,10 @@ class AccountManager:
             data_list = []
         except JSONDecodeError:
             raise AccountManagementException("JSON Decode Error")
-        data_list.append(my_deposit.to_json())
-        # to do: comprobar que en la lista no esta mi deposito, si esta doy error
-        with open(deposit_store, "w", encoding="UTF-8", newline="") as file:
-            json.dump(data_list, file, indent=2)
+        if my_deposit.to_json() not in data_list:
+            data_list.append(my_deposit.to_json())
+            with open(deposit_store, "w", encoding="UTF-8", newline="") as file:
+                json.dump(data_list, file, indent=2)
 
         # hacer validar iban y validar el formato del amount
         return my_deposit.deposit_signature
