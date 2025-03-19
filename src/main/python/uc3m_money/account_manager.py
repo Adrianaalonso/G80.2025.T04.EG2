@@ -2,8 +2,9 @@
 
 import json
 import os.path
+from datetime import datetime, date
 
-# import re
+import re
 # from datetime import datetime, timezone
 from json import JSONDecodeError
 from uc3m_money.account_deposit import AccountDeposit
@@ -55,36 +56,41 @@ class AccountManager:
     @staticmethod
     def validate_type(transfer_type: str):
         if not isinstance(transfer_type, str):
-            raise AccountManagementException("Invalid transfer type, tipo no valido")
-        if transfer_type not in ["ORDINARY", "IMMEDIATE", "URGENT"]:
+            raise AccountManagementException("Invalid transfer type, type != str")
+        if transfer_type not in ["ORDINARY", "INMEDIATE", "URGENT"]:
             raise AccountManagementException("Invalid transfer type, tipo no valido")
         return True
 
     @staticmethod
-    def validate_date(date: str):
-        if not isinstance(date, str):
-            raise AccountManagementException("Invalid date, fecha no valida")
-        if len(date) != 10 or date[2] != '/' or date[5] != '/':
+    def validate_date(transfer_date: str):
+        if not isinstance(transfer_date, str):
+            raise AccountManagementException("Invalid date, type != str")
+        if len(transfer_date) != 10 or transfer_date[2] != '/' or transfer_date[5] != '/':
             raise AccountManagementException("Invalid date, formato no válido")
-        dia = date[0:2]
-        mes = date[3:5]
-        anno = date[6:10]
+        dia = transfer_date[0:2]
+        mes = transfer_date[3:5]
+        anno = transfer_date[6:10]
         if not dia.isdigit() or not (1 <= int(dia) <= 31):
-            raise AccountManagementException("Invalid date, fecha no valida")
+            raise AccountManagementException("Invalid date, dia no valido")
         if not mes.isdigit() or not (1 <= int(mes) <= 12):
-            raise AccountManagementException("Invalid date, fecha no valida")
+            raise AccountManagementException("Invalid date, mes no valido")
         if not anno.isdigit() or not (2025 <= int(anno) <= 2050):
-            raise AccountManagementException("Invalid date, fecha no valida")
+            raise AccountManagementException("Invalid date, año no valido")
+
+        input_date = datetime.strptime(transfer_date, "%d/%m/%Y").date()
+        if input_date > datetime.today().date():
+            raise AccountManagementException("Invalid date, fecha posterior a hoy")
+
         return True
 
     @staticmethod
     def validate_amount(amount: float):
         if not isinstance(amount, float):
-            raise AccountManagementException("Invalid amount, amount no valida")
+            raise AccountManagementException("Invalid amount, type != float")
         if amount < 10.00 or amount > 10000.00:
-            raise AccountManagementException("Invalid amount, amount no valida")
-        if round(amount, 2) != amount:
-            raise AccountManagementException("Invalid amount, amount no valida")
+            raise AccountManagementException("Invalid amount, no en rango")
+        if not re.match(r'^\d+\.\d{2}$', format(amount, ".2f")):
+            raise AccountManagementException("Invalid amount, no 2 decimales")
         return True
 
     # pylint: disable=too-many-arguments
@@ -126,7 +132,7 @@ class AccountManager:
         json_files_store = os.path.join(os.path.dirname(__file__), "../../../JsonFiles")
         file_store = json_files_store + "/transfer_store.json"
         try:
-            with open(file_store, "r", encoding="UTF-8", newline="") as file:
+            with open(file_store, "r", encoding="utf-8", newline="") as file:
                 data_list = json.load(file)
         except FileNotFoundError:
             data_list = []
