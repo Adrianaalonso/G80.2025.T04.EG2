@@ -52,6 +52,41 @@ class AccountManager:
             raise AccountManagementException("Invalid concept, no space")
         return True
 
+    @staticmethod
+    def validate_type(transfer_type: str):
+        if not isinstance(transfer_type, str):
+            raise AccountManagementException("Invalid transfer type, tipo no valido")
+        if transfer_type not in ["ORDINARY", "IMMEDIATE", "URGENT"]:
+            raise AccountManagementException("Invalid transfer type, tipo no valido")
+        return True
+
+    @staticmethod
+    def validate_date(date: str):
+        if not isinstance(date, str):
+            raise AccountManagementException("Invalid date, fecha no valida")
+        if len(date) != 10 or date[2] != '/' or date[5] != '/':
+            raise AccountManagementException("Invalid date, formato no válido")
+        dia = date[0:2]
+        mes = date[3:5]
+        anno = date[6:10]
+        if not dia.isdigit() or not (1 <= int(dia) <= 31):
+            raise AccountManagementException("Invalid date, fecha no valida")
+        if not mes.isdigit() or not (1 <= int(mes) <= 12):
+            raise AccountManagementException("Invalid date, fecha no valida")
+        if not anno.isdigit() or not (2025 <= int(anno) <= 2050):
+            raise AccountManagementException("Invalid date, fecha no valida")
+        return True
+
+    @staticmethod
+    def validate_amount(amount: float):
+        if not isinstance(amount, float):
+            raise AccountManagementException("Invalid amount, amount no valida")
+        if amount < 10.00 or amount > 10000.00:
+            raise AccountManagementException("Invalid amount, amount no valida")
+        if round(amount, 2) != amount:
+            raise AccountManagementException("Invalid amount, amount no valida")
+        return True
+
     # pylint: disable=too-many-arguments
     def transfer_request(
         self,
@@ -63,14 +98,22 @@ class AccountManager:
         amount: float,
     ):
         """Genera un transfer request y lo almacena en un fichero, en caso de ser correcto"""
+
         if not self.validate_iban(from_iban) and not isinstance(from_iban[2:], int):
             raise AccountManagementException("Invalid FROM IBAN, not numeric")
         if not self.validate_iban(to_iban) and not isinstance(to_iban[2:], int):
             raise AccountManagementException("Invalid TO IBAN, not numeric")
-        if not self.validate_concept(concept) or any(
-            char.isdigit() for char in concept
-        ):
+        if not self.validate_concept(concept) or any(char.isdigit() for char in concept ):
             raise AccountManagementException("Invalid concept, formato no valido")
+        if not self.validate_type(transfer_type):
+            raise AccountManagementException("Invalid transfer type, tipo no valido")
+        if not self.validate_date(date):
+            raise AccountManagementException("Invalid date, fecha no valida")
+        if not self.validate_amount(amount):
+            raise AccountManagementException("Invalid amount, amount no valida")
+
+
+
         # Aqui tenemos que añadir todas las comprobaciones de los test
         my_transfer = TransferRequest(
             from_iban=from_iban,
