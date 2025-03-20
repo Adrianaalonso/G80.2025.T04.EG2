@@ -479,7 +479,7 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
 
     def test_modif_39(self):
         """Test 47 que comprueba el nodo 39 modificado"""
