@@ -1,5 +1,4 @@
 #!/usr/bin/env python
-"""metodo setup.py"""
 #   -*- coding: utf-8 -*-
 #
 #   This file is part of PyBuilder
@@ -41,7 +40,6 @@ if py2:
 
 
 def install_pyb():
-    """funcion install_pyb"""
     try:
         subprocess.check_call([sys.executable, "-m", "pip", "install", "pybuilder"])
     except subprocess.CalledProcessError as e:
@@ -49,7 +47,7 @@ def install_pyb():
 
 
 script_dir = os.path.dirname(os.path.realpath(__file__))
-EXIT_CODE = 0
+exit_code = 0
 
 try:
     subprocess.check_call(["pyb", "--version"])
@@ -87,5 +85,5 @@ try:
     setup_args = sys.argv[1:]
     subprocess.check_call([sys.executable, "setup.py"] + setup_args, cwd=script_dir)
 except subprocess.CalledProcessError as e:
-    EXIT_CODE = e.returncode
-sys.exit(EXIT_CODE)
+    exit_code = e.returncode
+sys.exit(exit_code)

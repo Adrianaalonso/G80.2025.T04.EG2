@@ -13,7 +13,7 @@ from uc3m_money.account_management_exception import AccountManagementException
 
 
 # todo: mirar si se pueden usar estos disable
-# pylint: disable=too-many-locals
+
 # pylint: disable=unused-argument
 # pylint: disable=unspecified-encoding
 # pylint: disable=unused-variable
@@ -89,7 +89,8 @@ class AccountManager:
             raise AccountManagementException("Invalid amount, type != float")
         if amount < 10.00 or amount > 10000.00:
             raise AccountManagementException("Invalid amount, no en rango")
-        if not re.match(r'^\d+\.\d{2}$', format(amount, ".2f")):
+        result = [pos for pos, char in enumerate(str(amount)) if char == '.']
+        if len(result) > 1 or (len(result) == 1 and len(str(amount).split('.')[1]) > 2):
             raise AccountManagementException("Invalid amount, no 2 decimales")
         return True
 
@@ -159,7 +160,7 @@ class AccountManager:
             iban = deposit_list["IBAN"]
             amount = deposit_list["AMOUNT"]
         except KeyError:
-            raise AccountManagementException(" ERROR clave incorrecta")
+            raise AccountManagementException("El JSON no tiene la estructura esperada.")
         my_deposit = AccountDeposit(to_iban=iban, deposit_amount=amount)
         #my_signature = my_deposit.deposit_signature
 
@@ -179,3 +180,19 @@ class AccountManager:
 
         # hacer validar iban y validar el formato del amount
         return my_deposit.deposit_signature
+
+    # def calculate_balance(self, iban: str) -> float:
+    #     json_files_store = os.path.join(os.path.dirname(__file__), "../../../JsonFiles")
+    #     deposit_store = json_files_store + "/deposit_store.json"
+    #     try:
+    #         with open(deposit_store, "r", encoding="UTF-8", newline="") as file:
+    #             data_list = json.load(file)
+    #     except FileNotFoundError:
+    #         data_list = []
+    #     except JSONDecodeError:
+    #         raise AccountManagementException("JSON Decode Error")
+    #     balance = 0.0
+    #     for deposit in data_list:
+    #         if deposit["IBAN"] == iban:
+    #             balance += deposit["AMOUNT"]
+    #     return balance

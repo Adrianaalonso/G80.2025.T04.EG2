@@ -1,2 +1,10 @@
 [
+  {
+    "alg": "SHA-256",
+    "type": "DEPOSIT",
+    "to_iban": "ES7521007027531300489873",
+    "deposit_amount": "EUR 4242.30",
+    "deposit_date": 1742860800.0,
+    "deposit_signature": "de2ad19a1e8b84e4c6e18a23f407095638e15f6b7452993a80e090f1ab3a66ff"
+  }
 ]

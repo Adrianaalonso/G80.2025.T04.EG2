@@ -1,18 +1,17 @@
 #   -*- coding: utf-8 -*-
-"""metodo build"""
 from pybuilder.core import use_plugin, init
-
 
 use_plugin("python.core")
 use_plugin("python.unittest")
+use_plugin("python.flake8")
 use_plugin("python.coverage")
+use_plugin("python.distutils")
 
 
-NAME = "G8X.2025.TYY.GE2"
-DEFAULT_TASK = "publish"
+name = "G80.2025.T04.EG2'"
+default_task = "publish"
 
 
 @init
 def set_properties(project):
-    """funcion set_properties"""
-    return project
+    pass

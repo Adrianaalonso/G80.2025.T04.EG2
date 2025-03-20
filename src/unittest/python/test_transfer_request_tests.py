@@ -4,6 +4,8 @@ import hashlib
 import unittest
 import os
 import json
+from idlelib.iomenu import encoding
+
 #from idlelib.iomenu import encoding
 
 # from logging import exception
@@ -944,13 +946,13 @@ class MyTestTransfer(unittest.TestCase):
     #     concept = "tipo valido de tt caracteresss"
     #     transfer_type = "ORDINARY"
     #     date = "01/01/2025"
-    #     amount = 9200.0
+    #     amount = 9200.009
     #     my_manager = AccountManager()
     #
     #     json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
     #     file_store = json_files_store + "/transfer_store.json"
     #
-    #     with open(file_store, "r", newline="") as file_org:
+    #     with open(file_store, "r", encoding="utf-8", newline="") as file_org:
     #         hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
     #
     #     with self.assertRaises(AccountManagementException) as cm:
@@ -959,7 +961,7 @@ class MyTestTransfer(unittest.TestCase):
     #         )
     #     self.assertEqual(cm.exception.message, "Invalid amount, no 2 decimales")
     #
-    #     with open(file_store, "r", newline="") as file_final:
+    #     with open(file_store, "r", encoding="utf-8",newline="") as file_final:
     #         hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
     #     self.assertEqual(hash_original, hash_final)
 
