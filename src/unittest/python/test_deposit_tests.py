@@ -2,6 +2,7 @@
 
 import unittest
 import os
+import json
 
 from freezegun import freeze_time
 
@@ -429,6 +430,420 @@ class MyDepositTests(unittest.TestCase):
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
         self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_borr_21_38(self):
+        """Test 42 que comprueba el nodo 21 y 38 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_21_38.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_dupli_21_38(self):
+        """Test 43 que comprueba el nodo 21 y 38 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_21_38.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_modif_38(self):
+        """Test 44 que comprueba el nodo 38 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_38.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_borr_22_39(self):
+        """Test 45 que comprueba el nodo 22 y 39 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_22_39.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
+
+    def test_dupli_22_39(self):
+        """Test 46 que comprueba el nodo 22 y 39 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_22_39.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
+
+    def test_modif_39(self):
+        """Test 47 que comprueba el nodo 39 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_39.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "Invalid IBAN, not ES")
+
+    def test_borr_23_40(self):
+        """Test 48 que comprueba el nodo 23 y 40 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_23_40.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
+
+    def test_dupli_23_40(self):
+        """Test 49 que comprueba el nodo 23 y 40 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_23_40.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
+
+    def test_modif_40(self):
+        """Test 50 que comprueba el nodo 40 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_40.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "Los datos del JSON no tiene los valores validos")
+
+    def test_borr_24_41(self):
+        """Test 51 que comprueba el nodo 24 y 41 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_24_41.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_dupli_24_41(self):
+        """Test 52 que comprueba el nodo 24 y 41 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_24_41.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_modif_41(self):
+        """Test 53 que comprueba el nodo 41 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_41.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_borr_25_42(self):
+        """Test 54 que comprueba el nodo 25 y 42 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_25_42.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_dupli_25_42(self):
+        """Test 55 que comprueba el nodo 25 y 42 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_25_42.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_modif_42(self):
+        """Test 56 que comprueba el nodo 42 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_42.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_borr_26_43(self):
+        """Test 57 que comprueba el nodo 26 y 43 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_26_43.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "El JSON no tiene la estructura esperada.")
+
+    def test_dupli_26_43(self):
+        """Test 58 que comprueba el nodo 26 y 43 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_26_43.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "El JSON no tiene la estructura esperada.")
+
+    def test_modif_43(self):
+        """Test 59 que comprueba el nodo 43 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_43.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "El JSON no tiene la estructura esperada.")
+
+    def test_borr_27_44(self):
+        """Test 60 que comprueba el nodo 27 y 45 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_27_44.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_dupli_27_44(self):
+        """Test 61 que comprueba el nodo 27 y 44 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_27_44.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_modif_44(self):
+        """Test 62 que comprueba el nodo 44 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_44.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_borr_29_45(self):
+        """Test 63 que comprueba el nodo 29 y 45 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_29_45.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_dupli_29_45(self):
+        """Test 64 que comprueba el nodo 29 y 45 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_29_45.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_modif_45(self):
+        """Test 65 que comprueba el nodo 45 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_45.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
+
+    def test_borr_30_46(self):
+        """Test 66 que comprueba el nodo 30 y 46 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_30_46.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "Invalid amount, format should be 'EUR ####.##'")
+
+    def test_dupli_30_46(self):
+        """Test 67 que comprueba el nodo 30 y 46 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_30_46.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "Invalid amount, format should be 'EUR ####.##'")
+
+    def test_modif_46(self):
+        """Test 68 que comprueba el nodo 46 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_46.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(cm.exception.message, "Invalid amount, format should be 'EUR ####.##'")
+
+    def test_borr_31_47(self):
+        """Test 69 que comprueba el nodo 31 y 47 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_31_47.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
+
+    def test_dupli_31_47(self):
+        """Test 70 que comprueba el nodo 31 y 47 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_31_47.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
+
+    def test_modif_47(self):
+        """Test 71 que comprueba el nodo 47 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_47.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
+
+    def test_borr_32_48(self):
+        """Test 72 que comprueba el nodo 32 y 48 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_32_48.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
+
+    def test_dupli_32_48(self):
+        """Test 73 que comprueba el nodo 32 y 48 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_32_48.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
+
+    def test_modif_48(self):
+        """Test 74 que comprueba el nodo 48 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_48.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
+
+    def test_borr_33_49(self):
+        """Test 75 que comprueba el nodo 33 y 49 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_33_49.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
+
+    def test_dupli_33_49(self):
+        """Test 76 que comprueba el nodo 33 y 49 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_33_49.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
+
+    def test_modif_49(self):
+        """Test 77 que comprueba el nodo 49 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_49.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
+
+    def test_borr_34_50(self):
+        """Test 78 que comprueba el nodo 34 y 50 borrado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_borr_34_50.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "JSON Decode Error"
+        )
+
+    def test_dupli_34_50(self):
+        """Test 79 que comprueba el nodo 34 y 50 duplicado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_dupli_34_50.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "JSON Decode Error"
+        )
+
+    def test_modif_50(self):
+        """Test 80 que comprueba el nodo 50 modificado"""
+        json_files_rf2 = os.path.join(os.path.dirname(__file__), "../../JsonFiles/RF2/")
+        file_to_test = json_files_rf2 + "test_modif_50.json"
+
+        my_manager = AccountManager()
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.deposit_into_account(file_to_test)
+        self.assertEqual(
+            cm.exception.message, "JSON Decode Error"
+        )
 
 
 if __name__ == "__main__":

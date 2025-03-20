@@ -94,6 +94,13 @@ class AccountManager:
             raise AccountManagementException("Invalid amount, no 2 decimales")
         return True
 
+    @staticmethod
+    def validate_amount_deposit(deposit_amount: str):
+        if not isinstance(deposit_amount, str):
+            raise AccountManagementException("Invalid amount, type != str")
+        if not re.match(r"^EUR \d{4}\.\d{2}$", deposit_amount):
+            raise AccountManagementException("Invalid amount, format should be 'EUR ####.##'")
+        return True
     # pylint: disable=too-many-arguments
     def transfer_request(
         self,
@@ -145,7 +152,6 @@ class AccountManager:
                 json.dump(data_list, file, indent=2)
         return my_transfer.transfer_code
 
-
     def deposit_into_account(self, input_file: str) -> bool:
         try:
             with open(input_file, "r", encoding="UTF-8", newline="") as file:
@@ -153,16 +159,20 @@ class AccountManager:
         except FileNotFoundError:
             raise AccountManagementException("File not found")
         except JSONDecodeError:
-            raise AccountManagementException(
-                "JSON Decode Error"
-            )  # pylint: disable=raise-missing-from
+            raise AccountManagementException("JSON Decode Error")
+
         try:
             iban = deposit_list["IBAN"]
             amount = deposit_list["AMOUNT"]
         except KeyError:
             raise AccountManagementException("El JSON no tiene la estructura esperada.")
+
+        if not self.validate_iban(iban):
+            raise AccountManagementException("Los datos del JSON no tiene los valores validos")
+        if not self.validate_amount_deposit(amount):
+            raise AccountManagementException("Los datos del JSON no tiene los valores validos")
+
         my_deposit = AccountDeposit(to_iban=iban, deposit_amount=amount)
-        #my_signature = my_deposit.deposit_signature
 
         json_files_store = os.path.join(os.path.dirname(__file__), "../../../JsonFiles")
         deposit_store = json_files_store + "/deposit_store.json"
@@ -173,12 +183,12 @@ class AccountManager:
             data_list = []
         except JSONDecodeError:
             raise AccountManagementException("JSON Decode Error")
+
         if my_deposit.to_json() not in data_list:
             data_list.append(my_deposit.to_json())
             with open(deposit_store, "w", encoding="UTF-8", newline="") as file:
                 json.dump(data_list, file, indent=2)
 
-        # hacer validar iban y validar el formato del amount
         return my_deposit.deposit_signature
 
     # def calculate_balance(self, iban: str) -> float:
