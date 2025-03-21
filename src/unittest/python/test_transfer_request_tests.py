@@ -4,20 +4,14 @@ import hashlib
 import unittest
 import os
 import json
-from idlelib.iomenu import encoding
 
-#from idlelib.iomenu import encoding
-
-# from logging import exception
-# from sys import hash_info
 
 from freezegun import freeze_time
 
 from uc3m_money import AccountManager, AccountManagementException
 
-# pylint: disable=too-many-public-methods
 
-class MyTestTransfer(unittest.TestCase):
+class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-methods
     """class for testing the register_order method"""
     # pylint: disable=too-many-locals
 

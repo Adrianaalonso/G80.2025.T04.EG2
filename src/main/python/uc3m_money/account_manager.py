@@ -126,8 +126,6 @@ class AccountManager:
         if not self.validate_amount(amount):
             raise AccountManagementException("Invalid amount, amount no valida")
 
-
-
         # Aqui tenemos que añadir todas las comprobaciones de los test
         my_transfer = TransferRequest(
             from_iban=from_iban,

@@ -8,7 +8,7 @@ use_plugin("python.coverage")
 use_plugin("python.distutils")
 
 
-name = "G80.2025.T04.EG2'"
+name = "G80.2025.T04.EG2"
 default_task = "publish"
 
 
