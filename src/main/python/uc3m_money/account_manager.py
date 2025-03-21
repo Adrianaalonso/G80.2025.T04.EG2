@@ -2,7 +2,7 @@
 
 import json
 import os.path
-from datetime import datetime, date
+from datetime import datetime, date, timezone
 
 import re
 # from datetime import datetime, timezone
@@ -10,6 +10,7 @@ from json import JSONDecodeError
 from uc3m_money.account_deposit import AccountDeposit
 from uc3m_money.transfer_request import TransferRequest
 from uc3m_money.account_management_exception import AccountManagementException
+
 
 
 # todo: mirar si se pueden usar estos disable
@@ -189,18 +190,54 @@ class AccountManager:
 
         return my_deposit.deposit_signature
 
-    # def calculate_balance(self, iban: str) -> float:
-    #     json_files_store = os.path.join(os.path.dirname(__file__), "../../../JsonFiles")
-    #     deposit_store = json_files_store + "/deposit_store.json"
-    #     try:
-    #         with open(deposit_store, "r", encoding="UTF-8", newline="") as file:
-    #             data_list = json.load(file)
-    #     except FileNotFoundError:
-    #         data_list = []
-    #     except JSONDecodeError:
-    #         raise AccountManagementException("JSON Decode Error")
-    #     balance = 0.0
-    #     for deposit in data_list:
-    #         if deposit["IBAN"] == iban:
-    #             balance += deposit["AMOUNT"]
-    #     return balance
+    def calculate_balance(self, iban_number: str) -> bool:
+        if not self.validate_iban(iban_number):
+            return False
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../../JsonFiles")
+        transactions_file = os.path.join(json_files_store, "transactions.json")
+        balance_store_file = os.path.join(json_files_store, "balance_store.json")
+
+        try:
+            with open(transactions_file, "r", encoding="utf-8", newline="") as file:
+                transactions = json.load(file)
+        except FileNotFoundError:
+            raise AccountManagementException("ERROR: transactions.json file not found")
+        except JSONDecodeError:
+            raise AccountManagementException("ERROR: JSON Decode Error in transactions.json")
+
+        balance = 0.0
+        found = False
+
+        for transaction in transactions:
+            if transaction["IBAN"] == iban_number:
+                found = True
+                amount = float(transaction["amount"])
+                balance += amount
+
+        if not found:
+            return False
+
+        balance_data = {
+            "IBAN": iban_number,
+            "balance": f"{balance:.2f}",
+            "timestamp": datetime.now(timezone.utc).strftime("%d/%m/%Y")
+        }
+
+        try:
+            with open(balance_store_file, "r", encoding="utf-8", newline="") as file:
+                balance_store = json.load(file)
+        except FileNotFoundError:
+            balance_store = []
+        except JSONDecodeError:
+            raise AccountManagementException("ERROR: JSON Decode Error in balance_store.json")
+
+        balance_store.append(balance_data)
+
+        try:
+            with open(balance_store_file, "w", encoding="utf-8", newline="") as file:
+                json.dump(balance_store, file, indent=2)
+        except Exception as e:
+            raise AccountManagementException(f"ERROR: Unable to write to balance_store.json: {str(e)}")
+
+        return True
