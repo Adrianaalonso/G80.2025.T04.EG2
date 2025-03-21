@@ -10,6 +10,7 @@ from uc3m_money import AccountManager, AccountManagementException
 # pylint disable=too-many-public-methods
 class myTransactionsTests(unittest.TestCase):
 
+
     @freeze_time("2025/03/25")
     def test_balance_valid_ok(self):
         iban_number = "ES8658342044541216872704"
@@ -29,4 +30,3 @@ class myTransactionsTests(unittest.TestCase):
         self.assertEqual(balance_data["IBAN"], iban_number)
         self.assertEqual(balance_data["balance"], "-9981.00")
         self.assertEqual(balance_data["timestamp"], "25/03/2025")
-

@@ -12,7 +12,6 @@ from uc3m_money.transfer_request import TransferRequest
 from uc3m_money.account_management_exception import AccountManagementException
 
 
-
 # todo: mirar si se pueden usar estos disable
 
 # pylint: disable=unused-argument
@@ -232,7 +231,8 @@ class AccountManager:
         except JSONDecodeError:
             raise AccountManagementException("ERROR: JSON Decode Error in balance_store.json")
 
-        balance_store.append(balance_data)
+        if balance_data not in balance_store:
+            balance_store.append(balance_data)
 
         try:
             with open(balance_store_file, "w", encoding="utf-8", newline="") as file:

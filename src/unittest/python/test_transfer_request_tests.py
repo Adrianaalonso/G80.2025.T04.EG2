@@ -37,14 +37,14 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             with open(file_store, "r", encoding="utf-8", newline="") as file:
                 data_list = json.load(file)
         except FileNotFoundError as ex:
-            self.fail(f"fichero no existe: {ex}")
+            data_list=[]
         for item in data_list:
             if item["transfer_code"] == result:
                 found = True
         self.assertTrue(found)
 
     @freeze_time("25/03/2025")
-    def test2_transfer_valid_ok(self):
+    def testa2_transfer_valid_ok(self):
         """test caso valido TC2 cambian concepto, type, date y amount"""
         from_iban = "ES7521007027531300489873"
         to_iban = "ES1321002904010252805001"
@@ -121,7 +121,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             with open(file_store, "r", encoding="utf-8", newline="") as file:
                 data_list = json.load(file)
         except FileNotFoundError as ex:
-            self.fail(f"fichero no existe: {ex}")
+            data_list=[]
         for item in data_list:
             if item["transfer_code"] == result:
                 found = True
@@ -140,6 +140,10 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
 
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
+
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
 
         with open(file_store, "r",encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
@@ -383,6 +387,10 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
 
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
+
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
 
         with open(file_store, "r", encoding="utf-8",newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
