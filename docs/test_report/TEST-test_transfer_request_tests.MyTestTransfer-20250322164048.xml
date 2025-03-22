@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="test_transfer_request_tests.MyTestTransfer-20250322164048" tests="35" file="test_transfer_request_tests.py" time="0.179" timestamp="2025-03-22T16:40:51" failures="0" errors="0" skipped="0">
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test10_transfer_not_valid_to_iban" time="0.005" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test11_transfer_not_valid_concept" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test12_transfer_not_valid_concept" time="0.002" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test13_transfer_not_valid_concept" time="0.007" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test14_transfer_not_valid_concept" time="0.002" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test15_transfer_not_valid_concept" time="0.006" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test16_transfer_not_valid_type" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test17_transfer_not_valid_type" time="0.008" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test18_transfer_not_valid_date" time="0.002" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test19_transfer_not_valid_date" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test1_transfer_not_valid_from_iban" time="0.007" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test1_transfer_valid_ok" time="0.016" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test20_transfer_not_valid_date" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test21_transfer_not_valid_date" time="0.003" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test22_transfer_not_valid_date" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test23_transfer_not_valid_date" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test24_transfer_not_valid_date" time="0.008" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test25_transfer_not_valid_date" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test26_transfer_not_valid_date" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test27_transfer_not_valid_date" time="0.005" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test28_transfer_not_valid_amount" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test29_transfer_not_valid_amount" time="0.003" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test2_transfer_not_valid_from_iban" time="0.005" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test2_transfer_valid_ok" time="0.007" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test30_transfer_not_valid_amount" time="0.004" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test31_transfer_not_valid_amount" time="0.005" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test3_transfer_not_valid_from_iban" time="0.006" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test3_transfer_valid_ok" time="0.009" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test4_transfer_not_valid_from_iban" time="0.002" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test4_transfer_valid_ok" time="0.011" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test5_transfer_not_valid_from_iban" time="0.003" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test6_transfer_not_valid_to_iban" time="0.007" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test7_transfer_not_valid_to_iban" time="0.003" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test8_transfer_not_valid_to_iban" time="0.003" timestamp="2025-03-22T16:40:51"/>
+	<testcase classname="test_transfer_request_tests.MyTestTransfer" name="test9_transfer_not_valid_to_iban" time="0.004" timestamp="2025-03-22T16:40:51"/>
+</testsuite>

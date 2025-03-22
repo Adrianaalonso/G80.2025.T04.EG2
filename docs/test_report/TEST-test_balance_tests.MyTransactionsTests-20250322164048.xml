@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="test_balance_tests.MyTransactionsTests-20250322164048" tests="12" file="test_balance_tests.py" time="0.122" timestamp="2025-03-22T16:40:49" failures="0" errors="0" skipped="0">
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_not_valid_1" time="0.004" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_not_valid_2" time="0.003" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_not_valid_3" time="0.004" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_not_valid_4" time="0.002" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_not_valid_5" time="0.004" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_not_valid_6" time="0.006" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_valid_ok_1" time="0.046" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_valid_ok_2" time="0.010" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_valid_ok_3" time="0.010" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_valid_ok_4" time="0.014" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_valid_ok_5" time="0.010" timestamp="2025-03-22T16:40:49"/>
+	<testcase classname="test_balance_tests.MyTransactionsTests" name="test_balance_valid_ok_6" time="0.010" timestamp="2025-03-22T16:40:49"/>
+</testsuite>
