@@ -12,6 +12,16 @@
   {
     "from_iban": "ES7521007027531300489873",
     "to_iban": "ES1321002904010252805001",
+    "transfer_type": "ORDINARY",
+    "transfer_amount": 10.01,
+    "transfer_concept": "Texto valido",
+    "transfer_date": "19/03/2025",
+    "time_stamp": 1742860800.0,
+    "transfer_code": "ecbee859efd866d197ebfc670cf18ef0"
+  },
+  {
+    "from_iban": "ES7521007027531300489873",
+    "to_iban": "ES1321002904010252805001",
     "transfer_type": "INMEDIATE",
     "transfer_amount": 10000.0,
     "transfer_concept": "tipo valido de vn caracteress",
@@ -28,15 +38,5 @@
     "transfer_date": "19/03/2025",
     "time_stamp": 1742860800.0,
     "transfer_code": "69dff48980031bbb9cf47f966017cb7e"
-  },
-  {
-    "from_iban": "ES7521007027531300489873",
-    "to_iban": "ES1321002904010252805001",
-    "transfer_type": "ORDINARY",
-    "transfer_amount": 10.01,
-    "transfer_concept": "Texto valido",
-    "transfer_date": "19/03/2025",
-    "time_stamp": 1742860800.0,
-    "transfer_code": "ecbee859efd866d197ebfc670cf18ef0"
   }
 ]

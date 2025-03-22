@@ -1,15 +1,14 @@
+# pylint: disable=too-many-public-methods
 """Tests for the deposit_into_account method"""
 
 import unittest
 import os
-import json
 
 from freezegun import freeze_time
 
 from uc3m_money import AccountManager, AccountManagementException
 
 
-# pylint disable=too-many-public-methods
 class MyDepositTests(unittest.TestCase):
     """Tests for the deposit_into_account method"""
 
@@ -519,7 +518,9 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(cm.exception.message, "Los datos del JSON no tiene los valores validos")
+        self.assertEqual(
+            cm.exception.message, "Los datos del JSON no tiene los valores validos"
+        )
 
     def test_borr_24_41(self):
         """Test 51 que comprueba el nodo 24 y 41 borrado"""
@@ -589,7 +590,9 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(cm.exception.message, "El JSON no tiene la estructura esperada.")
+        self.assertEqual(
+            cm.exception.message, "El JSON no tiene la estructura esperada."
+        )
 
     def test_dupli_26_43(self):
         """Test 58 que comprueba el nodo 26 y 43 duplicado"""
@@ -599,7 +602,9 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(cm.exception.message, "El JSON no tiene la estructura esperada.")
+        self.assertEqual(
+            cm.exception.message, "El JSON no tiene la estructura esperada."
+        )
 
     def test_modif_43(self):
         """Test 59 que comprueba el nodo 43 modificado"""
@@ -609,7 +614,9 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(cm.exception.message, "El JSON no tiene la estructura esperada.")
+        self.assertEqual(
+            cm.exception.message, "El JSON no tiene la estructura esperada."
+        )
 
     def test_borr_27_44(self):
         """Test 60 que comprueba el nodo 27 y 45 borrado"""
@@ -679,7 +686,9 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(cm.exception.message, "Invalid amount, format should be 'EUR ####.##'")
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
 
     def test_dupli_30_46(self):
         """Test 67 que comprueba el nodo 30 y 46 duplicado"""
@@ -689,7 +698,9 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(cm.exception.message, "Invalid amount, format should be 'EUR ####.##'")
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
 
     def test_modif_46(self):
         """Test 68 que comprueba el nodo 46 modificado"""
@@ -699,7 +710,9 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(cm.exception.message, "Invalid amount, format should be 'EUR ####.##'")
+        self.assertEqual(
+            cm.exception.message, "Invalid amount, format should be 'EUR ####.##'"
+        )
 
     def test_borr_31_47(self):
         """Test 69 que comprueba el nodo 31 y 47 borrado"""
@@ -817,9 +830,7 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(
-            cm.exception.message, "JSON Decode Error"
-        )
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
 
     def test_dupli_34_50(self):
         """Test 79 que comprueba el nodo 34 y 50 duplicado"""
@@ -829,9 +840,7 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(
-            cm.exception.message, "JSON Decode Error"
-        )
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
 
     def test_modif_50(self):
         """Test 80 que comprueba el nodo 50 modificado"""
@@ -841,9 +850,7 @@ class MyDepositTests(unittest.TestCase):
         my_manager = AccountManager()
         with self.assertRaises(AccountManagementException) as cm:
             my_manager.deposit_into_account(file_to_test)
-        self.assertEqual(
-            cm.exception.message, "JSON Decode Error"
-        )
+        self.assertEqual(cm.exception.message, "JSON Decode Error")
 
 
 if __name__ == "__main__":

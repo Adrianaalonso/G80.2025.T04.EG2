@@ -1,5 +1,6 @@
 """class for testing the regsiter_order method"""
 
+# pylint: disable=too-many-lines
 import hashlib
 import unittest
 import os
@@ -11,8 +12,9 @@ from freezegun import freeze_time
 from uc3m_money import AccountManager, AccountManagementException
 
 
-class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-methods
+class MyTestTransfer(unittest.TestCase):  # pylint: disable=too-many-public-methods
     """class for testing the register_order method"""
+
     # pylint: disable=too-many-locals
 
     @freeze_time("25/03/2025")
@@ -37,14 +39,14 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             with open(file_store, "r", encoding="utf-8", newline="") as file:
                 data_list = json.load(file)
         except FileNotFoundError as ex:
-            data_list=[]
+            self.fail(f"fichero no existe: {ex}")
         for item in data_list:
             if item["transfer_code"] == result:
                 found = True
         self.assertTrue(found)
 
     @freeze_time("25/03/2025")
-    def testa2_transfer_valid_ok(self):
+    def test2_transfer_valid_ok(self):
         """test caso valido TC2 cambian concepto, type, date y amount"""
         from_iban = "ES7521007027531300489873"
         to_iban = "ES1321002904010252805001"
@@ -121,7 +123,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             with open(file_store, "r", encoding="utf-8", newline="") as file:
                 data_list = json.load(file)
         except FileNotFoundError as ex:
-            data_list=[]
+            self.fail(f"fichero no existe: {ex}")
         for item in data_list:
             if item["transfer_code"] == result:
                 found = True
@@ -145,7 +147,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             with open(file_store, "w", encoding="utf-8", newline="") as file:
                 json.dump([], file)
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -154,7 +156,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid IBAN, type != str")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -172,7 +174,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -181,7 +183,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -199,7 +201,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -208,7 +210,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -226,7 +228,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -235,7 +237,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid IBAN, not ES")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -253,7 +255,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -262,7 +264,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid FROM IBAN, not numeric")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -280,7 +282,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -289,7 +291,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid IBAN, type != str")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -307,7 +309,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -316,7 +318,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -334,7 +336,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -343,7 +345,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid IBAN, len != 24")
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -361,7 +363,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -370,7 +372,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid IBAN, not ES")
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -392,7 +394,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             with open(file_store, "w", encoding="utf-8", newline="") as file:
                 json.dump([], file)
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -401,7 +403,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid TO IBAN, not numeric")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -419,7 +421,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -428,7 +434,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid concept, type != str")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -446,7 +452,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -455,7 +465,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid concept, len < 10")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -473,7 +483,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -482,7 +496,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid concept, len > 30")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -500,7 +514,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -509,7 +527,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid concept, no space")
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -527,7 +545,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -536,7 +558,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid concept, formato no valido")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -554,7 +576,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -563,7 +589,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid transfer type, type != str")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -581,7 +607,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -590,7 +620,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid transfer type, tipo no valido")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -608,7 +638,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -617,7 +651,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, type != str")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -635,7 +669,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -644,7 +682,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, formato no válido")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -662,7 +700,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -671,7 +713,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, formato no válido")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -690,7 +732,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -699,7 +745,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, dia no valido")
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -718,7 +764,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -727,7 +777,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, mes no valido")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -745,7 +795,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -754,7 +808,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, dia no valido")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
 
         self.assertEqual(hash_original, hash_final)
@@ -772,7 +826,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -781,7 +839,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, mes no valido")
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
         self.assertEqual(hash_original, hash_final)
 
@@ -798,7 +856,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -807,7 +869,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, año no valido")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
         self.assertEqual(hash_original, hash_final)
 
@@ -824,7 +886,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -833,12 +899,12 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, año no valido")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
         self.assertEqual(hash_original, hash_final)
 
     def test27_transfer_not_valid_date(self):
-        "TC30 todavia no implementado"
+        """TC30 todavia no implementado"""
         from_iban = "ES1321002904010252805001"
         to_iban = "ES1321002904010252805001"
         concept = "tipo valido de tt caracteresss"
@@ -850,7 +916,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -859,7 +929,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid date, fecha posterior a hoy")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
         self.assertEqual(hash_original, hash_final)
 
@@ -876,7 +946,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -885,7 +959,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid amount, type != float")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
         self.assertEqual(hash_original, hash_final)
 
@@ -902,7 +976,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -911,7 +989,7 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid amount, no en rango")
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
         self.assertEqual(hash_original, hash_final)
 
@@ -928,7 +1006,11 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
         json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
         file_store = json_files_store + "/transfer_store.json"
 
-        with open(file_store, "r", encoding="utf-8",newline="") as file_org:
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
             hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
 
         with self.assertRaises(AccountManagementException) as cm:
@@ -937,35 +1019,40 @@ class MyTestTransfer(unittest.TestCase):# pylint: disable=too-many-public-method
             )
         self.assertEqual(cm.exception.message, "Invalid amount, no en rango")
 
-        with open(file_store, "r",encoding="utf-8", newline="") as file_final:
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
             hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
         self.assertEqual(hash_original, hash_final)
 
-    # def test31_transfer_not_valid_amount(self):
-    #     """corresponde con el TC34 que comprueba que el amount tenga mas de dos decimales"""
-    #     from_iban = "ES1321002904010252805001"
-    #     to_iban = "ES1321002904010252805001"
-    #     concept = "tipo valido de tt caracteresss"
-    #     transfer_type = "ORDINARY"
-    #     date = "01/01/2025"
-    #     amount = 9200.009
-    #     my_manager = AccountManager()
-    #
-    #     json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
-    #     file_store = json_files_store + "/transfer_store.json"
-    #
-    #     with open(file_store, "r", encoding="utf-8", newline="") as file_org:
-    #         hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
-    #
-    #     with self.assertRaises(AccountManagementException) as cm:
-    #         my_manager.transfer_request(
-    #             from_iban, to_iban, concept, transfer_type, date, amount
-    #         )
-    #     self.assertEqual(cm.exception.message, "Invalid amount, no 2 decimales")
-    #
-    #     with open(file_store, "r", encoding="utf-8",newline="") as file_final:
-    #         hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
-    #     self.assertEqual(hash_original, hash_final)
+    def test31_transfer_not_valid_amount(self):
+        """corresponde con el TC34 que comprueba que el amount tenga mas de dos decimales"""
+        from_iban = "ES1321002904010252805001"
+        to_iban = "ES1321002904010252805001"
+        concept = "tipo valido de tt caracteresss"
+        transfer_type = "ORDINARY"
+        date = "01/01/2025"
+        amount = 9200.009
+        my_manager = AccountManager()
+
+        json_files_store = os.path.join(os.path.dirname(__file__), "../../JsonFiles/")
+        file_store = json_files_store + "/transfer_store.json"
+
+        if not os.path.exists(file_store):
+            with open(file_store, "w", encoding="utf-8", newline="") as file:
+                json.dump([], file)
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_org:
+            hash_original = hashlib.md5(str(file_org).encode()).hexdigest()
+
+        with self.assertRaises(AccountManagementException) as cm:
+            my_manager.transfer_request(
+                from_iban, to_iban, concept, transfer_type, date, amount
+            )
+        self.assertEqual(cm.exception.message, "Invalid amount, no 2 decimales")
+
+        with open(file_store, "r", encoding="utf-8", newline="") as file_final:
+            hash_final = hashlib.md5(str(file_final).encode()).hexdigest()
+        self.assertEqual(hash_original, hash_final)
+
 
 
 if __name__ == "__main__":
